@@ -1,26 +1,369 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ============================================================
+   VoltStore — Kinetic theme tokens
+   - Dark (default) = "Kinetic Noir"  — ink black + neon
+   - Light          = "Kinetic Light" — prism-clear glass
+   Tailwind v4 utilities map onto var(--c-*) so swapping
+   data-theme re-themes every utility in place.
+   ============================================================ */
+
+/* -------- Kinetic Noir (dark, default) -------- */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --c-void: #080810;
+  --c-ink: #0d0d16;
+  --c-surface: #13131b;
+  --c-surface-low: #1b1b23;
+  --c-surface-mid: #1f1f28;
+  --c-surface-high: #292932;
+  --c-surface-higher: #34343d;
+  --c-surface-bright: #393842;
+
+  /* Foregrounds */
+  --c-on-surface: #e4e1ed;
+  --c-on-surface-variant: #d7c0d3;
+  --c-outline: #9f8a9d;
+  --c-outline-variant: #524151;
+
+  /* Brand */
+  --c-primary: #fda9ff;
+  --c-primary-container: #c026d3;
+  --c-primary-strong: #a400b7;
+  --c-on-primary: #580063;
+
+  --c-secondary: #d2bbff;
+  --c-secondary-container: #6001d1;
+  --c-on-secondary: #3f008e;
+
+  --c-tertiary: #3cd7ff;
+  --c-tertiary-container: #007e99;
+  --c-on-tertiary: #003642;
+
+  --c-error: #ffb4ab;
+  --c-error-container: #93000a;
+
+  /* Glass overlays — additive whites on dark */
+  --c-glass: rgba(255, 255, 255, 0.03);
+  --c-glass-strong: rgba(255, 255, 255, 0.06);
+  --c-glass-border: rgba(255, 255, 255, 0.1);
+  --c-glass-border-strong: rgba(255, 255, 255, 0.18);
+
+  /* Input surfaces */
+  --c-input-bg: rgba(8, 8, 16, 0.5);
+
+  /* Overlay surfaces (modal/sheet/tooltip) */
+  --c-overlay-scrim: rgba(8, 8, 16, 0.7);
+  --c-overlay-surface: rgba(19, 19, 27, 0.85);
+  --c-tooltip-bg: rgba(13, 13, 22, 0.92);
+  --c-tooltip-fg: #e4e1ed;
+
+  /* Chip/badge neutral */
+  --c-chip-bg: rgba(255, 255, 255, 0.05);
+
+  /* Ambient aura layers */
+  --aura-1: rgba(192, 38, 211, 0.18);
+  --aura-2: rgba(60, 215, 255, 0.12);
+  --aura-3: rgba(96, 1, 209, 0.15);
+  --noise-opacity: 0.04;
+  --noise-blend: overlay;
+
+  /* Brand gradient */
+  --grad-brand: linear-gradient(120deg, #c026d3 0%, #a400b7 45%, #6001d1 100%);
+  --grad-text-brand: linear-gradient(110deg, #fda9ff 0%, #d2bbff 35%, #3cd7ff 100%);
+
+  /* Glow shadows */
+  --glow-primary:
+    0 0 0 1px rgba(253, 169, 255, 0.15),
+    0 8px 32px -8px rgba(192, 38, 211, 0.55),
+    0 0 48px -12px rgba(253, 169, 255, 0.45);
+
+  --shadow-card: 0 24px 80px -24px rgba(0, 0, 0, 0.6);
 }
+
+/* -------- Kinetic Light (prism clarity) -------- */
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --c-void: #faf8ff;
+  --c-ink: #ffffff;
+  --c-surface: #ffffff;
+  --c-surface-low: #f2f3ff;
+  --c-surface-mid: #eaedff;
+  --c-surface-high: #e2e7ff;
+  --c-surface-higher: #dae2fd;
+  --c-surface-bright: #ffffff;
+
+  --c-on-surface: #131b2e;
+  --c-on-surface-variant: #524251;
+  --c-outline: #847183;
+  --c-outline-variant: #d6c0d3;
+
+  --c-primary: #9e00b5;
+  --c-primary-container: #c028d7;
+  --c-primary-strong: #7c008e;
+  --c-on-primary: #ffffff;
+
+  --c-secondary: #6b38d4;
+  --c-secondary-container: #8455ef;
+  --c-on-secondary: #ffffff;
+
+  --c-tertiary: #006577;
+  --c-tertiary-container: #008096;
+  --c-on-tertiary: #ffffff;
+
+  --c-error: #ba1a1a;
+  --c-error-container: #ffdad6;
+
+  /* Glass — light frosted whites */
+  --c-glass: rgba(255, 255, 255, 0.55);
+  --c-glass-strong: rgba(255, 255, 255, 0.72);
+  --c-glass-border: rgba(15, 23, 42, 0.06);
+  --c-glass-border-strong: rgba(15, 23, 42, 0.1);
+
+  --c-input-bg: rgba(15, 23, 42, 0.03);
+
+  --c-overlay-scrim: rgba(15, 23, 42, 0.35);
+  --c-overlay-surface: rgba(255, 255, 255, 0.88);
+  --c-tooltip-bg: rgba(19, 19, 27, 0.95);
+  --c-tooltip-fg: #ffffff;
+
+  --c-chip-bg: rgba(15, 23, 42, 0.04);
+
+  /* Softer auras for light */
+  --aura-1: rgba(158, 0, 181, 0.10);
+  --aura-2: rgba(0, 128, 150, 0.10);
+  --aura-3: rgba(107, 56, 212, 0.10);
+  --noise-opacity: 0.025;
+  --noise-blend: multiply;
+
+  --grad-brand: linear-gradient(135deg, #c028d7 0%, #8455ef 100%);
+  --grad-text-brand: linear-gradient(110deg, #9e00b5 0%, #6b38d4 50%, #006577 100%);
+
+  --glow-primary:
+    0 0 0 1px rgba(158, 0, 181, 0.12),
+    0 16px 32px -16px rgba(158, 0, 181, 0.35),
+    0 4px 16px -4px rgba(107, 56, 212, 0.25);
+
+  --shadow-card:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -12px rgba(15, 23, 42, 0.12),
+    0 24px 48px -24px rgba(15, 23, 42, 0.10);
+}
+
+/* ============================================================
+   Tailwind v4 — expose vars as utility tokens
+   ============================================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Surfaces */
+  --color-void: var(--c-void);
+  --color-ink: var(--c-ink);
+  --color-surface: var(--c-surface);
+  --color-surface-low: var(--c-surface-low);
+  --color-surface-mid: var(--c-surface-mid);
+  --color-surface-high: var(--c-surface-high);
+  --color-surface-higher: var(--c-surface-higher);
+  --color-surface-bright: var(--c-surface-bright);
+
+  /* Foregrounds */
+  --color-on-surface: var(--c-on-surface);
+  --color-on-surface-variant: var(--c-on-surface-variant);
+  --color-outline: var(--c-outline);
+  --color-outline-variant: var(--c-outline-variant);
+
+  /* Brand */
+  --color-primary: var(--c-primary);
+  --color-primary-container: var(--c-primary-container);
+  --color-primary-strong: var(--c-primary-strong);
+  --color-on-primary: var(--c-on-primary);
+
+  --color-secondary: var(--c-secondary);
+  --color-secondary-container: var(--c-secondary-container);
+  --color-on-secondary: var(--c-on-secondary);
+
+  --color-tertiary: var(--c-tertiary);
+  --color-tertiary-container: var(--c-tertiary-container);
+  --color-on-tertiary: var(--c-on-tertiary);
+
+  --color-error: var(--c-error);
+  --color-error-container: var(--c-error-container);
+
+  /* Typography */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Radii */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-glass: 20px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Container */
+  --container-max: 1440px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ============================================================
+   Base
+   ============================================================ */
+
+html,
+body {
+  background-color: var(--c-void);
+  color: var(--c-on-surface);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100dvh;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.5s var(--ease-out-expo), color 0.5s var(--ease-out-expo);
+}
+
+/* Cinematic ambient aura */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20% -20% auto -20%;
+  height: 80vh;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(60% 60% at 20% 30%, var(--aura-1), transparent 60%),
+    radial-gradient(50% 50% at 80% 10%, var(--aura-2), transparent 60%),
+    radial-gradient(40% 40% at 50% 80%, var(--aura-3), transparent 60%);
+  filter: blur(40px);
+  animation: drift 24s var(--ease-in-out-smooth) infinite alternate;
+  transition: background 0.6s var(--ease-out-expo);
+}
+
+/* Film-grain overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--noise-opacity);
+  mix-blend-mode: var(--noise-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+@keyframes drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-3%, 4%, 0) scale(1.08); }
+}
+
+::selection {
+  background: var(--c-primary-container);
+  color: white;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--c-ink);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--c-primary-strong), var(--c-secondary-container));
+  border-radius: 9999px;
+  border: 2px solid var(--c-ink);
+}
+
+/* Focus ring */
+:where(button, a, input, textarea, select, [role="button"]):focus-visible {
+  outline: 2px solid var(--c-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ============================================================
+   Utility layer — glass, glow, gradient text
+   ============================================================ */
+
+@utility glass {
+  background-color: var(--c-glass);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--c-glass-border);
+}
+
+@utility glass-strong {
+  background-color: var(--c-glass-strong);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+  border: 1px solid var(--c-glass-border-strong);
+}
+
+@utility glass-dark {
+  background-color: var(--c-glass);
+  backdrop-filter: blur(24px) saturate(140%);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  border: 1px solid var(--c-glass-border);
+}
+
+@utility glow-primary {
+  box-shadow: var(--glow-primary);
+}
+
+@utility text-gradient-brand {
+  background: var(--grad-text-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility content-layer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Theme transition helper — added briefly during toggle */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition: background-color 0.45s var(--ease-out-expo),
+              border-color 0.45s var(--ease-out-expo),
+              color 0.45s var(--ease-out-expo),
+              box-shadow 0.45s var(--ease-out-expo),
+              fill 0.45s var(--ease-out-expo),
+              stroke 0.45s var(--ease-out-expo) !important;
+}
+
+/* Animations */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+@utility animate-float {
+  animation: float-slow 6s var(--ease-in-out-smooth) infinite;
+}
+
+@utility animate-pulse-glow {
+  animation: pulse-glow 3.2s ease-in-out infinite;
 }

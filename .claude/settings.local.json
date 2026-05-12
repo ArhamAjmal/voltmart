@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"C:/Users/SWH/OneDrive/Desktop/VoltStore/stitch_cyber_luxe_gadget_marketplace\")",
+      "Bash(npm install *)",
+      "Bash(npx next *)",
+      "Bash(npm run *)",
+      "Bash(npx prisma *)"
+    ]
+  }
+}
