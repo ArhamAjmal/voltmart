@@ -16,7 +16,7 @@ export function Logo({
       aria-label="VoltStore home"
       className={cn("group inline-flex items-center gap-2.5", className)}
     >
-      <span className="relative inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--grad-brand)] shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--c-primary-container)_60%,transparent)] transition-transform duration-300 group-hover:scale-105">
+      <span className="relative hidden h-9 w-9 items-center justify-center rounded-xl bg-[image:var(--grad-brand)] shadow-[0_8px_24px_-6px_color-mix(in_srgb,var(--c-primary-container)_60%,transparent)] transition-transform duration-300 group-hover:scale-105 xs:inline-flex">
         <svg
           viewBox="0 0 24 24"
           className="h-5 w-5 text-white drop-shadow-[0_0_6px_rgba(255,255,255,0.45)]"
@@ -28,7 +28,7 @@ export function Logo({
         <span className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15" />
       </span>
       {showWordmark && (
-        <span className="hidden font-display text-lg font-bold tracking-tight xs:inline">
+        <span className="font-display text-lg font-bold tracking-tight">
           Volt<span className="text-gradient-brand">Store</span>
         </span>
       )}
