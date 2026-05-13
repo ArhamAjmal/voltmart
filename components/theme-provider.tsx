@@ -16,22 +16,22 @@ const ThemeContext = React.createContext<ThemeCtx | null>(null);
 const STORAGE_KEY = "voltstore.theme";
 
 function resolveSystemTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  return window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark";
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 function readStoredPreference(): ThemePreference {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   const raw = window.localStorage.getItem(STORAGE_KEY);
   if (raw === "light" || raw === "dark" || raw === "system") return raw;
-  return "dark"; // brand default
+  return "light"; // brand default
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [preference, setPreferenceState] = React.useState<ThemePreference>("dark");
-  const [theme, setTheme] = React.useState<Theme>("dark");
+  const [preference, setPreferenceState] = React.useState<ThemePreference>("light");
+  const [theme, setTheme] = React.useState<Theme>("light");
 
   // Hydrate from storage on mount
   React.useEffect(() => {
@@ -99,11 +99,11 @@ export const ThemeScript = () => (
         try {
           const k = '${STORAGE_KEY}';
           const stored = localStorage.getItem(k);
-          const system = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          const t = stored === 'light' || stored === 'dark' ? stored : (stored === 'system' ? system : 'dark');
+          const system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          const t = stored === 'light' || stored === 'dark' ? stored : (stored === 'system' ? system : 'light');
           document.documentElement.setAttribute('data-theme', t);
         } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       })();`,
     }}
