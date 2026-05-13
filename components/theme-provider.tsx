@@ -23,15 +23,15 @@ function resolveSystemTheme(): Theme {
 }
 
 function readStoredPreference(): ThemePreference {
-  if (typeof window === "undefined") return "light";
+  if (typeof window === "undefined") return "dark";
   const raw = window.localStorage.getItem(STORAGE_KEY);
   if (raw === "light" || raw === "dark" || raw === "system") return raw;
-  return "light"; // brand default
+  return "dark"; // brand default
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [preference, setPreferenceState] = React.useState<ThemePreference>("light");
-  const [theme, setTheme] = React.useState<Theme>("light");
+  const [preference, setPreferenceState] = React.useState<ThemePreference>("dark");
+  const [theme, setTheme] = React.useState<Theme>("dark");
 
   // Hydrate from storage on mount
   React.useEffect(() => {

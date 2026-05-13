@@ -61,7 +61,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
+      data-theme="dark"
       className={`${spaceGrotesk.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
