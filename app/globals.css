@@ -159,6 +159,10 @@
    ============================================================ */
 
 @theme inline {
+  /* Extra-small breakpoint between mobile and Tailwind's `sm` (640px) —
+     lets us hide things on very narrow phones (< 400px). */
+  --breakpoint-xs: 400px;
+
   /* Surfaces */
   --color-void: var(--c-void);
   --color-ink: var(--c-ink);

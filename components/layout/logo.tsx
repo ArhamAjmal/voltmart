@@ -28,7 +28,7 @@ export function Logo({
         <span className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/15" />
       </span>
       {showWordmark && (
-        <span className="font-display text-lg font-bold tracking-tight">
+        <span className="hidden font-display text-lg font-bold tracking-tight xs:inline">
           Volt<span className="text-gradient-brand">Store</span>
         </span>
       )}

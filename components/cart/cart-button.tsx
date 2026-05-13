@@ -22,13 +22,13 @@ export function CartButton() {
           type="button"
           aria-label="Open cart"
           onClick={() => dispatch(setCartOpen(true))}
-          className="relative inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--c-glass)] hover:text-on-surface"
+          className="relative inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--c-glass)] hover:text-on-surface sm:h-10 sm:w-10"
         >
           <ShoppingBag className="h-[18px] w-[18px]" />
           {count > 0 && (
             <Badge
               variant="primary"
-              className="absolute -right-1 -top-1 h-5 min-w-5 justify-center px-1 text-[10px]"
+              className="pointer-events-none absolute right-0.5 top-0.5 h-4 min-w-4 justify-center px-1 text-[9px] leading-none"
             >
               {count > 99 ? "99+" : count}
             </Badge>

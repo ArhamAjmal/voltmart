@@ -12,15 +12,17 @@ export function StarRating({
   className?: string;
   size?: "xs" | "sm" | "md";
 }) {
-  const px = size === "md" ? 16 : size === "sm" ? 13 : 11;
+  const px = size === "md" ? 16 : size === "sm" ? 13 : 10;
+  const isCompact = size === "xs";
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs text-on-surface-variant",
+        "inline-flex items-center text-xs text-on-surface-variant",
+        isCompact ? "gap-1" : "gap-1.5",
         className
       )}
     >
-      <span className="inline-flex items-center gap-0.5">
+      <span className={cn("inline-flex items-center", isCompact ? "gap-px" : "gap-0.5")}>
         {[0, 1, 2, 3, 4].map((i) => {
           const filled = i < Math.round(rating);
           return (
@@ -37,8 +39,11 @@ export function StarRating({
           );
         })}
       </span>
-      <span className="font-semibold text-on-surface">{rating.toFixed(1)}</span>
-      {typeof reviewCount === "number" && (
+      <span className={cn("font-semibold text-on-surface", isCompact && "text-[10px]")}>
+        {rating.toFixed(1)}
+      </span>
+      {/* Review count hidden in xs mode — keeps narrow cards from overflowing */}
+      {typeof reviewCount === "number" && !isCompact && (
         <span className="text-on-surface-variant/60">({reviewCount})</span>
       )}
     </div>

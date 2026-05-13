@@ -37,14 +37,14 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 w-full transition-all duration-500",
+        "sticky top-0 z-40 w-full overflow-x-clip transition-all duration-500",
         scrolled
           ? "border-b border-[var(--c-glass-border)] bg-[color-mix(in_srgb,var(--c-void)_75%,transparent)] backdrop-blur-xl backdrop-saturate-150"
           : "bg-transparent"
       )}
     >
-      <Container className="flex h-16 items-center justify-between gap-6 lg:h-20">
-        <div className="flex items-center gap-8">
+      <Container className="flex h-16 items-center justify-between gap-3 lg:h-20 lg:gap-6">
+        <div className="flex min-w-0 items-center gap-8">
           <Logo />
           <nav className="hidden items-center gap-1 lg:flex">
             {NAV_LINKS.map((link) => (
@@ -60,14 +60,14 @@ export function Navbar() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5">
           <ThemeToggle />
 
           <Tooltip>
             <TooltipTrigger asChild>
               <SearchTrigger
                 aria-label="Search"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--c-glass)] hover:text-on-surface"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-[var(--c-glass)] hover:text-on-surface sm:h-10 sm:w-10"
               >
                 <Search className="h-[18px] w-[18px]" />
               </SearchTrigger>

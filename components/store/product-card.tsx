@@ -65,9 +65,16 @@ export function ProductCard({
       </div>
 
       <div className="flex flex-col gap-2 px-2 pb-2">
-        <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.15em] text-on-surface-variant/70">
-          <span>{product.brand?.name ?? "VoltStore"}</span>
-          <StarRating rating={product.rating} reviewCount={product.reviewCount} size="xs" />
+        <div className="flex items-center justify-between gap-2 text-[11px] uppercase tracking-[0.1em] text-on-surface-variant/70">
+          <span className="min-w-0 truncate">
+            {product.brand?.name ?? "VoltStore"}
+          </span>
+          <StarRating
+            rating={product.rating}
+            reviewCount={product.reviewCount}
+            size="xs"
+            className="shrink-0"
+          />
         </div>
         <h3 className="font-display text-base font-semibold leading-tight text-on-surface line-clamp-2 group-hover:text-primary transition-colors">
           {product.name}
