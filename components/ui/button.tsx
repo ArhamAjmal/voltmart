@@ -6,14 +6,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium tracking-tight transition-all duration-300 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-50 select-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "relative inline-flex items-center justify-center gap-2 whitespace-nowrap font-medium tracking-tight transition-all duration-300 ease-[var(--ease-out-expo)] disabled:pointer-events-none disabled:opacity-50 select-none active:scale-[0.98] active:duration-75 [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         primary:
           "rounded-full text-white bg-[image:var(--grad-brand)] shadow-[var(--glow-primary)] hover:-translate-y-0.5 hover:shadow-[0_12px_40px_-8px_rgba(192,38,211,0.6),0_0_56px_-12px_rgba(253,169,255,0.5)] active:translate-y-0",
         glass:
-          "rounded-full text-on-surface border border-[var(--c-glass-border-strong)] bg-[var(--c-glass)] backdrop-blur-xl hover:bg-[var(--c-glass-strong)] hover:border-primary/40 hover:shadow-[0_0_24px_-8px_var(--c-primary)]",
+          "rounded-full text-on-surface border border-[var(--c-glass-border-strong)] bg-[var(--c-glass)] backdrop-blur-xl hover:bg-[var(--c-glass-strong)] hover:border-primary/40 hover:shadow-[0_0_24px_-8px_var(--c-primary)] hover:-translate-y-0.5",
         ghost:
           "rounded-full text-on-surface-variant hover:text-on-surface hover:bg-[var(--c-glass)]",
         outline:

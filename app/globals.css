@@ -292,11 +292,32 @@ body::after {
   border: 2px solid var(--c-ink);
 }
 
-/* Focus ring */
+/* Focus ring — visible only for keyboard users */
 :where(button, a, input, textarea, select, [role="button"]):focus-visible {
   outline: 2px solid var(--c-primary);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Smooth in-page anchor jumps */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Respect the user's motion preference — globally disable
+   non-essential transitions/animations when set. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  body::before {
+    animation: none !important;
+  }
 }
 
 /* ============================================================

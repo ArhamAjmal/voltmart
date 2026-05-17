@@ -5,6 +5,7 @@ import { Providers } from "@/components/providers";
 import { ThemeScript } from "@/components/theme-provider";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { SkipLink } from "@/components/layout/skip-link";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -73,9 +74,12 @@ export default function RootLayout({
       </head>
       <body className="font-sans">
         <Providers>
+          <SkipLink />
           <div className="relative z-[2] flex min-h-dvh flex-col">
             <Navbar />
-            <main className="flex-1">{children}</main>
+            <main id="main" tabIndex={-1} className="flex-1 outline-none">
+              {children}
+            </main>
             <Footer />
           </div>
         </Providers>

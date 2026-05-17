@@ -8,6 +8,7 @@ import { Testimonials } from "@/components/store/testimonials";
 import { Newsletter } from "@/components/store/newsletter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/motion/reveal";
 import { getFeaturedProducts, listProducts } from "@/lib/data/products";
 import { getAllCategories } from "@/lib/data/taxonomy";
 
@@ -41,7 +42,7 @@ export default async function Home() {
       <Hero product={heroProduct} />
 
       {/* Featured */}
-      <section>
+      <Reveal as="section">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div className="flex flex-col gap-3">
             <Badge variant="primary" className="w-fit">Featured</Badge>
@@ -61,10 +62,10 @@ export default async function Home() {
           </Button>
         </div>
         <ProductGrid products={featured} priorityCount={4} />
-      </section>
+      </Reveal>
 
       {/* Categories */}
-      <section>
+      <Reveal as="section">
         <div className="mb-10 flex flex-col gap-3">
           <Badge className="w-fit">Browse the showroom</Badge>
           <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
@@ -82,10 +83,10 @@ export default async function Home() {
             />
           ))}
         </div>
-      </section>
+      </Reveal>
 
       {/* Flash sale */}
-      <section className="relative overflow-hidden rounded-[28px] glass-strong p-8 sm:p-12">
+      <Reveal as="section" className="relative overflow-hidden rounded-[28px] glass-strong p-8 sm:p-12">
         <div
           aria-hidden
           className="pointer-events-none absolute -right-20 -top-10 h-72 w-72 rounded-full bg-[radial-gradient(circle,color-mix(in_srgb,var(--c-primary-container)_55%,transparent),transparent_70%)] blur-2xl"
@@ -115,10 +116,14 @@ export default async function Home() {
             className="grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-2"
           />
         </div>
-      </section>
+      </Reveal>
 
-      <Testimonials />
-      <Newsletter />
+      <Reveal>
+        <Testimonials />
+      </Reveal>
+      <Reveal>
+        <Newsletter />
+      </Reveal>
     </Container>
   );
 }
