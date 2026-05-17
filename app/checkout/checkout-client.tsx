@@ -186,7 +186,21 @@ export function CheckoutClient({
   }
 
   return (
-    <form onSubmit={handleSubmit(placeOrder)} className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        // When the user picked one of their saved addresses we skip the
+        // RHF-driven form validation entirely — the address fields are blank
+        // because the form is hidden, so handleSubmit() would otherwise fail
+        // silently and the click would do nothing.
+        if (useSaved) {
+          placeOrder({} as AddressInput);
+        } else {
+          void handleSubmit(placeOrder)(e);
+        }
+      }}
+      className="grid gap-10 lg:grid-cols-[1.2fr_1fr]"
+    >
       <div className="flex flex-col gap-8">
         {/* 1. Address */}
         <Section
